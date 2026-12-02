@@ -6,6 +6,13 @@ export function addToCart(cart, dish) {
   );
 }
 
+export function removeFromCart(cart, id) {
+  return cart.filter((item) => item.id !== id);
+}
+
+// Single source of truth for the tax rate shown in the cart and the payment modal.
+export const TAX_RATE = 0.2;
+
 export function cartItemCount(cart) {
   return cart.reduce((count, item) => count + item.quantity, 0);
 }
