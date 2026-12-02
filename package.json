@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist",
-    "test": "node --test"
+    "test": "node --test",
+    "group": "vite --host"
   },
   "dependencies": {
     "react": "^19.2.5",
