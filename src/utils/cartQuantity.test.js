@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { addToCart, cartItemCount, cartSubtotal } from "./cartQuantity.js";
+import { addToCart, cartItemCount, cartSubtotal, removeFromCart } from "./cartQuantity.js";
 
 const burger = { id: 5, name: "Classic Burger", price: 14 };
 const tiramisu = { id: 12, name: "Tiramisu", price: 7 };
@@ -23,4 +23,14 @@ test("badge counts units, not lines", () => {
 test("subtotal multiplies price by quantity", () => {
   const cart = addToCart(addToCart(addToCart([], burger), burger), tiramisu);
   assert.equal(cartSubtotal(cart), 35);
+});
+
+test("removing a dish removes its whole line and keeps the others", () => {
+  const cart = addToCart(addToCart(addToCart([], burger), burger), tiramisu);
+  assert.deepEqual(removeFromCart(cart, burger.id), [{ ...tiramisu, quantity: 1 }]);
+});
+
+test("removing a dish that is not in the cart changes nothing", () => {
+  const cart = addToCart([], burger);
+  assert.deepEqual(removeFromCart(cart, 999), cart);
 });

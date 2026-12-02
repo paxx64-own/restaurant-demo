@@ -6,7 +6,7 @@ import PaymentModal from "./components/PaymentModal";
 import GroupLobby from "./components/group/GroupLobby";
 import GroupFlow from "./components/group/GroupFlow";
 import GroupStats from "./components/group/GroupStats";
-import { addToCart as addItem, cartItemCount } from "./utils/cartQuantity";
+import { addToCart as addItem, cartItemCount, removeFromCart as removeItem } from "./utils/cartQuantity";
 import "./App.css";
 
 // No router: ?group=CODE is a group session, ?group alone the "create" screen, ?stats the test dashboard.
@@ -46,7 +46,7 @@ export default function App() {
   }
 
   function addToCart(dish) {
-    setCart(addItem(cart, dish));
+    setCart((current) => addItem(current, dish));
   }
 
   // "Commander ce panier": the group result fills the existing cart, then the usual checkout takes over.
@@ -57,7 +57,7 @@ export default function App() {
   }
 
   function removeFromCart(id) {
-    setCart(cart.filter((item) => item.id === id));
+    setCart((current) => removeItem(current, id));
   }
 
   const cartCount = cartItemCount(cart);
